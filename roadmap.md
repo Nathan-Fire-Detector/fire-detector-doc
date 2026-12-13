@@ -2,7 +2,7 @@
 
 > Milestones from documentation to demo. Exit criteria are what "done" means for each one.
 
-**Status:** M0-M3 done, M4 next
+**Status:** M0-M4 done, M5 next
 **Last updated:** 2026-12-13
 
 ## 1. Milestone overview
@@ -13,7 +13,7 @@
 | M1 | Wokwi telemetry | Firmware | **Done** | M0 |
 | M2 | Wokwi alarm + actuation | Firmware | **Done** | M1 |
 | M3 | App connectivity + dashboard | App | **Done** | M0 (can start in parallel with M1) |
-| M4 | App control + notification | App | Not started | M3 |
+| M4 | App control + notification | App | **Done** | M3 |
 | M5 | Hardening + demo | All | Not started | M2, M4 |
 | M6 | Physical integration | Firmware | Not started | M5 (can run in parallel after M2) |
 

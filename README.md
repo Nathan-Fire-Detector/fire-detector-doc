@@ -5,7 +5,7 @@
 
 **Project:** Fire Detector (IoT)
 **Team:** NATHAN
-**Status:** M3 done - M4 next (app control + notification)
+**Status:** M4 done - M5 next (hardening + demo)
 **Last updated:** 2026-12-13
 
 ## What is Fire Detector?
