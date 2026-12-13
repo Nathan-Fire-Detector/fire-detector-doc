@@ -38,27 +38,28 @@
       },
       plugins: [
         function (hook) {
-          // Turn fenced ```mermaid blocks into <div class="mermaid"> and unescape them.
+          // Turn fenced mermaid blocks into <div class="mermaid">.
+          // textContent strips syntax-highlight spans and decodes entities.
           hook.afterEach(function (html, next) {
-            next(html.replace(
-              /<pre><code class="(?:lang|language)-mermaid">([\s\S]*?)<\/code><\/pre>/g,
-              function (_, code) {
-                var decoded = code
-                  .replace(/&lt;/g, '<')
-                  .replace(/&gt;/g, '>')
-                  .replace(/&quot;/g, '"')
-                  .replace(/&#39;/g, "'")
-                  .replace(/&amp;/g, '&');
-                return '<div class="mermaid">' + decoded + '</div>';
-              }
-            ));
+            var container = document.createElement('div');
+            container.innerHTML = html;
+            container
+              .querySelectorAll('pre code.lang-mermaid, pre code.language-mermaid')
+              .forEach(function (code) {
+                var diagram = document.createElement('div');
+                diagram.className = 'mermaid';
+                diagram.textContent = code.textContent;
+                code.closest('pre').replaceWith(diagram);
+              });
+            next(container.innerHTML);
           });
           hook.doneEach(function () {
-            if (window.mermaid) {
-              window.mermaid.run({
-                nodes: document.querySelectorAll('.mermaid:not([data-processed])')
+            if (!window.mermaid) return;
+            window.mermaid
+              .run({ nodes: document.querySelectorAll('.mermaid:not([data-processed])') })
+              .catch(function (error) {
+                console.error('Mermaid render error', error);
               });
-            }
           });
         }
       ]

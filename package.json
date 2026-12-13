@@ -4,8 +4,8 @@
   "private": true,
   "description": "Documentation site for the Fire Detector IoT project",
   "scripts": {
-    "docs": "docsify serve . --port 3000",
-    "start": "docsify serve . --port 3000"
+    "docs:serve": "docsify serve . --port 3000",
+    "start:dev": "docsify serve . --port 3000"
   },
   "devDependencies": {
     "docsify-cli": "^4.4.4"

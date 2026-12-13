@@ -54,7 +54,7 @@ This folder is also a [Docsify](https://docsify.js.org) site (Mermaid diagrams i
 ```bash
 nvm use          # reads .nvmrc (Node 22)
 npm install
-npm run docs     # serves at http://localhost:3000
+npm run docs:serve   # serves at http://localhost:3000
 ```
 
 Open `http://localhost:3000` to browse the documentation with a sidebar and search.
