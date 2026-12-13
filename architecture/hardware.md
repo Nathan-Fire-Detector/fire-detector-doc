@@ -204,7 +204,7 @@ bool flame = adc <= FLAME_ADC_TRIGGER;   // very bright light = flame
 - `flame_raw` is the normalized **light intensity**: 0 = dark, 4095 = very bright.
 - In the simulator, moving the light control **up** increases `flame_raw`.
 - `FLAME_ADC_TRIGGER` is a **simulation-only** threshold: normal room light (500 lux)
-  reads around 1000 ADC, so a trigger of 500 requires clearly brighter light.
+  reads around 1000 ADC, so a trigger of 650 requires clearly brighter light.
 - On real hardware the KY-026 `A0` may increase with flame instead. Only the sensor
   function knows the mapping, so it can be swapped without touching the alarm engine.
 
@@ -293,7 +293,7 @@ terminals if the ESP32 resets when the relay switches.
 
 | Constant | Purpose | Simulation value | Hardware value |
 |---|---|---|---|
-| `FLAME_ADC_TRIGGER` | ADC at/below which flame is true | 500 (room light ≈ 1000) | recalibrated |
+| `FLAME_ADC_TRIGGER` | ADC at/below which flame is true | 650 (room light ≈ 1000) | recalibrated |
 | `SMOKE_ADC_CLEAN` | MQ2 ADC anchor for clean air | 3600 | measured |
 | `SMOKE_WARN_PPM` / `SMOKE_FIRE_PPM` | Smoke thresholds | 700 / 1300 | recalibrated |
 | `TEMP_WARN_C` / `TEMP_FIRE_C` | Temperature thresholds | 45 / 55 | same or tuned |

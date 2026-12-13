@@ -201,7 +201,7 @@ Placeholder thresholds (all in `config.h`, to be calibrated):
 |---|---|---|
 | Smoke (estimated ppm) | ≥ 700 | ≥ 1300 |
 | Temperature (°C) | ≥ 45 | ≥ 55 |
-| Flame | - | LDR ADC ≤ 500 (simulation) |
+| Flame | - | LDR ADC ≤ 650 (simulation) |
 
 `smoke_ppm` is a demo scale anchored at the Wokwi default (400 ppm ≈ 3600 ADC) and capped at
 2000 ppm; it is not a calibrated gas measurement. All thresholds are placeholders until M6.
