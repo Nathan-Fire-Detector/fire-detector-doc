@@ -145,8 +145,8 @@ isolated in firmware:
 - In simulation, the LDR's light control is used as a **flame intensity knob**. The mapping
   (including inversion, if the simulator value decreases with light) lives in one function in
   `config.h` / `sensors.h`, never scattered through the logic.
-- The firmware exposes both `flame` (thresholded boolean) and `flame_raw` (ADC value) in
-  telemetry, so the app and documentation can show what the threshold is doing.
+- The firmware exposes both `flame` (thresholded boolean) and `flame_raw` (normalized
+  intensity), so the app and documentation can show what the threshold is doing.
 - The threshold used for the LDR is **simulation-only** and must be recalibrated for the real
   KY-026 on hardware.
 

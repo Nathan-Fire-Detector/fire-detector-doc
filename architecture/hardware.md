@@ -153,7 +153,9 @@ response is ideal.
 - `smoke_ppm` in telemetry is an estimate in both cases; `smoke_raw` is kept for calibration.
 
 **Mitigation:** thresholds live in `config.h`; the alarm engine uses `smoke_raw`/ppm through
-one function so the calibration can change without touching the logic.
+one function so the calibration can change without touching the logic. In v1 `smoke_ppm` is a
+linear demo scale anchored at the simulator default (3600 ADC ≈ 400 ppm) and capped at
+2000 ppm - not a calibrated gas measurement.
 
 ### 7.2 KY-026 flame sensor → photoresistor
 
@@ -189,38 +191,33 @@ This is the most important substitute in the project.
 
 **Mapping used by the firmware:**
 
-Because the LDR voltage falls as light rises, the raw ADC value must be **inverted and
-calibrated**. The firmware does this in exactly one function, `readFlame()`:
+Because the LDR voltage falls as light rises, the raw ADC value is inverted. The firmware
+does this in exactly one place (`readSensors()` in `sketch.ino`):
 
 ```cpp
-// Conceptual mapping; constants live in config.h
 // adc is 12-bit (0..4095)
-// FLAME_ADC_DARK  ~ value in a dark room (high)
-// FLAME_ADC_LIGHT ~ value under strong light (low)
-int adc = analogRead(PIN_FLAME);
-int flame_raw = map(adc, FLAME_ADC_DARK, FLAME_ADC_LIGHT, 0, 4095);
-flame_raw = constrain(flame_raw, 0, 4095);
-bool flame = flame_raw >= FLAME_THRESHOLD;
+int adc = analogRead(PIN_FLAME_AO);
+int flame_raw = 4095 - adc;              // 0 = dark, 4095 = bright
+bool flame = adc <= FLAME_ADC_TRIGGER;   // very bright light = flame
 ```
 
-- `flame_raw` is a normalized **flame intensity**: 0 = dark, 4095 = very bright.
+- `flame_raw` is the normalized **light intensity**: 0 = dark, 4095 = very bright.
 - In the simulator, moving the light control **up** increases `flame_raw`.
-- If the direction is wrong in practice, only `FLAME_ADC_DARK`/`FLAME_ADC_LIGHT` need to be
-  swapped.
-- On real hardware the KY-026 `A0` may increase with flame instead: `readFlame()` is the
-  only place that knows, so the real mapping can be swapped without touching the alarm
-  engine.
+- `FLAME_ADC_TRIGGER` is a **simulation-only** threshold: normal room light (500 lux)
+  reads around 1000 ADC, so a trigger of 500 requires clearly brighter light.
+- On real hardware the KY-026 `A0` may increase with flame instead. Only the sensor
+  function knows the mapping, so it can be swapped without touching the alarm engine.
 
 **Calibration procedure (simulation first, then hardware):**
 
-1. Simulation: note the ADC value in a dark scene and under full light; set
-   `FLAME_ADC_DARK`/`FLAME_ADC_LIGHT` from those readings.
-2. Simulation: set `FLAME_THRESHOLD` around the midpoint and verify that increasing the
-   light crosses `warning`/`fire` as expected.
-3. Hardware: record `flame_raw` in normal room light (baseline).
+1. Simulation: note the ADC value at normal room light and at maximum light.
+2. Simulation: set `FLAME_ADC_TRIGGER` between them (e.g. 500) and verify that increasing
+   the light turns `flame` on and raises the alarm level.
+3. Hardware: record the flame value in normal room light (baseline).
 4. Hardware: carefully bring a lighter (no flame near anything flammable, under supervision)
    about 10-15 cm from the KY-026 and record the value.
-5. Set `FLAME_THRESHOLD` around 60% of the distance between baseline and detected value.
+5. Set the hardware flame threshold around 60% of the distance between baseline and detected
+   value.
 6. Re-check in sunlight and at night: if ambient light causes false alarms, raise the
    threshold or add a baseline offset.
 
@@ -296,10 +293,9 @@ terminals if the ESP32 resets when the relay switches.
 
 | Constant | Purpose | Simulation value | Hardware value |
 |---|---|---|---|
-| `FLAME_ADC_DARK` | ADC reading in darkness | measured in Wokwi | measured on KY-026 |
-| `FLAME_ADC_LIGHT` | ADC reading in bright light | measured in Wokwi | measured with flame |
-| `FLAME_THRESHOLD` | Flame boolean threshold | midpoint | recalibrated |
-| `SMOKE_WARN_PPM` / `SMOKE_FIRE_PPM` | Smoke thresholds | 300 / 1000 | recalibrated |
+| `FLAME_ADC_TRIGGER` | ADC at/below which flame is true | 500 (room light ≈ 1000) | recalibrated |
+| `SMOKE_ADC_CLEAN` | MQ2 ADC anchor for clean air | 3600 | measured |
+| `SMOKE_WARN_PPM` / `SMOKE_FIRE_PPM` | Smoke thresholds | 700 / 1300 | recalibrated |
 | `TEMP_WARN_C` / `TEMP_FIRE_C` | Temperature thresholds | 45 / 55 | same or tuned |
 | `RELAY_ACTIVE_LOW` | Relay polarity | `true` (Wokwi default) | verify board |
 | `BUZZER_ACTIVE` | Buzzer type | `false` (piezo) | verify part |
