@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fire Detector · Docs</title>
+  <meta name="description" content="Documentation for the Fire Detector IoT project" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/themes/vue.css" />
+  <style>
+    :root {
+      --theme-color: #d9480f;
+    }
+    .markdown-section {
+      max-width: 1000px;
+    }
+    .markdown-section table {
+      display: table;
+      width: 100%;
+    }
+    .markdown-section .mermaid {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">Loading…</div>
+
+  <script>
+    window.$docsify = {
+      name: 'Fire Detector',
+      loadSidebar: true,
+      subMaxLevel: 2,
+      homepage: 'README.md',
+      auto2top: true,
+      search: {
+        placeholder: 'Search documentation…',
+        noData: 'No results.'
+      },
+      plugins: [
+        function (hook) {
+          // Turn fenced ```mermaid blocks into <div class="mermaid"> and unescape them.
+          hook.afterEach(function (html, next) {
+            next(html.replace(
+              /<pre><code class="(?:lang|language)-mermaid">([\s\S]*?)<\/code><\/pre>/g,
+              function (_, code) {
+                var decoded = code
+                  .replace(/&lt;/g, '<')
+                  .replace(/&gt;/g, '>')
+                  .replace(/&quot;/g, '"')
+                  .replace(/&#39;/g, "'")
+                  .replace(/&amp;/g, '&');
+                return '<div class="mermaid">' + decoded + '</div>';
+              }
+            ));
+          });
+          hook.doneEach(function () {
+            if (window.mermaid) {
+              window.mermaid.run({
+                nodes: document.querySelectorAll('.mermaid:not([data-processed])')
+              });
+            }
+          });
+        }
+      ]
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    if (window.mermaid) {
+      window.mermaid.initialize({
+        startOnLoad: false,
+        theme: 'default',
+        securityLevel: 'loose'
+      });
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+</body>
+</html>
