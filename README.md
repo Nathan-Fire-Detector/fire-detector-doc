@@ -5,7 +5,7 @@
 
 **Project:** Fire Detector (IoT)
 **Team:** NATHAN
-**Status:** M2 - Wokwi alarm + actuation (M0, M1 done)
+**Status:** M3 - App connectivity + dashboard (M0-M2 done)
 **Last updated:** 2026-12-13
 
 ## What is Fire Detector?
