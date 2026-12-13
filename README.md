@@ -5,7 +5,7 @@
 
 **Project:** Fire Detector (IoT)
 **Team:** NATHAN
-**Status:** M0 - Documentation baseline
+**Status:** M1 - Wokwi telemetry (M0 done)
 **Last updated:** 2026-12-13
 
 ## What is Fire Detector?
